@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lawrence McGuire — Senior Product Manager specialising in B2B2C ecommerce, checkout and payments for attractions, leisure and cultural operators.">
+  <title>Lawrence McGuire — Senior Product Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       RESET & BASE
+    ===================================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:             #F7F8FA;
+      --bg-alt:         #EFF1F5;
+      --surface:        #FFFFFF;
+      --surface-subtle: #FAFBFC;
+      --border:         #E5E7EB;
+      --border-strong:  #D1D5DB;
+      --text-primary:   #111827;
+      --text-secondary: #4B5563;
+      --text-tertiary:  #9CA3AF;
+      --text-inverse:   #FFFFFF;
+
+      /* Semantic colour system
+         Teal   = UX / experimentation / guest journey
+         Indigo = platform / migration / architecture
+         Green  = commercial / revenue / client value
+         Amber  = compliance / risk / regulatory            */
+      --teal:           #0D9488;
+      --teal-dark:      #0F766E;
+      --teal-light:     #F0FDF9;
+      --teal-mid:       #99F6E4;
+
+      --indigo:         #6366F1;
+      --indigo-dark:    #4F46E5;
+      --indigo-light:   #EEF2FF;
+      --indigo-mid:     #C7D2FE;
+
+      --green:          #10B981;
+      --green-dark:     #065F46;
+      --green-light:    #ECFDF5;
+      --green-mid:      #A7F3D0;
+
+      --amber:          #F59E0B;
+      --amber-light:    #FFFBEB;
+      --amber-mid:      #FDE68A;
+      --amber-dark:     #92400E;
+
+      --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 28px rgba(0,0,0,0.09), 0 4px 8px rgba(0,0,0,0.04);
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 16px;
+      --r-xl: 20px;
+
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --max-w: 1120px;
+    }
+
+    html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    p { color: var(--text-secondary); line-height: 1.7; }
+
+    a { color: var(--teal); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--teal-dark); }
+
+    /* =====================================================
+       LAYOUT UTILITIES
+    ===================================================== */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .section     { padding: 96px 0; background: var(--bg); }
+    .section-alt { padding: 96px 0; background: var(--surface); }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 580px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    /* =====================================================
+       NAVIGATION
+    ===================================================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(247, 248, 250, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled { border-color: var(--border); box-shadow: var(--shadow-sm); }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .nav-logo:hover { color: var(--text-primary); }
+
+    .nav-monogram {
+      width: 32px; height: 32px;
+      background: var(--text-primary);
+      color: var(--text-inverse);
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 14px; font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text-primary); background: var(--bg-alt); }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column; justify-content: center; align-items: center;
+      gap: 5px; width: 36px; height: 36px;
+      cursor: pointer; border: none; background: none; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 20px; height: 1.5px;
+      background: var(--text-primary); border-radius: 2px;
+      transition: all 0.22s;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: 60px 0 0 0;
+      background: var(--bg); z-index: 999;
+      padding: 16px; flex-direction: column; gap: 4px;
+      border-top: 1px solid var(--border); overflow-y: auto;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-size: 16px; font-weight: 500;
+      color: var(--text-secondary);
+      padding: 12px 16px; border-radius: var(--r-md);
+      transition: all 0.15s; text-decoration: none;
+    }
+    .mobile-nav a:hover { color: var(--text-primary); background: var(--surface); }
+    /* =====================================================
+       BUTTONS
+    ===================================================== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: var(--r-md);
+      font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+      border: none; text-decoration: none;
+      line-height: 1; white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--text-primary); color: var(--text-inverse); }
+    .btn-primary:hover {
+      background: var(--indigo); color: var(--text-inverse);
+      transform: translateY(-1px); box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--surface); color: var(--text-primary);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-xs);
+    }
+    .btn-secondary:hover {
+      border-color: var(--text-primary); color: var(--text-primary);
+      transform: translateY(-1px); box-shadow: var(--shadow-sm);
+    }
+
+    .btn-ghost { background: transparent; color: var(--text-secondary); padding: 12px 16px; }
+    .btn-ghost:hover { color: var(--text-primary); background: rgba(0,0,0,0.04); }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-dot-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #C9CDD6 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.55; z-index: 0;
+    }
+
+    .hero-gradient-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(170deg, transparent 30%, var(--bg) 85%);
+      z-index: 1;
+    }
+
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto; width: 100%;
+      position: relative; z-index: 2;
+    }
+
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 6px 14px 6px 10px;
+      font-size: 12px; font-weight: 600; color: var(--text-secondary);
+      letter-spacing: 0.04em; margin-bottom: 32px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hero-chip-dot {
+      width: 7px; height: 7px;
+      background: var(--green); border-radius: 50%;
+      animation: dot-pulse 2.4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .hero-chip-text { display: inline-flex; align-items: center; }
+    .hero-chip-sep  { margin: 0 5px; }
+
+    @keyframes dot-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+      50%       { box-shadow: 0 0 0 5px rgba(16,185,129,0.18); }
+    }
+
+    .hero-h1 {
+      font-size: clamp(34px, 5vw, 62px);
+      font-weight: 700; letter-spacing: -0.04em;
+      line-height: 1.06; color: var(--text-primary);
+      margin-bottom: 24px; max-width: 820px;
+    }
+    .hero-h1 .hl { color: var(--teal); }
+
+    .hero-sub {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--text-secondary);
+      max-width: 580px; line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .hero-ctas {
+      display: flex; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 56px;
+    }
+
+    /* Hero positioning cards (replace raw stats bar) */
+    .hero-pos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 740px;
+    }
+
+    .hero-pos-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px 14px;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s;
+    }
+    .hero-pos-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .hero-pos-icon {
+      width: 26px; height: 26px;
+      border-radius: var(--r-sm);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .hpi-teal   { background: var(--teal-light); }
+    .hpi-indigo { background: var(--indigo-light); }
+    .hpi-green  { background: var(--green-light); }
+    .hpi-amber  { background: var(--amber-light); }
+
+    .hero-pos-title {
+      font-size: 12px; font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3; margin-bottom: 4px;
+    }
+
+    .hero-pos-desc {
+      font-size: 11px; color: var(--text-tertiary); line-height: 1.45;
+    }
+
+    /* =====================================================
+       FOCUS AREAS
+    ===================================================== */
+    .focus-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .focus-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: 100px;
+      font-size: 14px; font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-secondary);
+      transition: all 0.2s; box-shadow: var(--shadow-xs);
+      cursor: default;
+    }
+    .focus-pill:hover {
+      border-color: var(--teal); color: var(--teal);
+      background: var(--teal-light);
+      transform: translateY(-1px); box-shadow: var(--shadow-sm);
+    }
+
+    .focus-pip {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--border-strong);
+      transition: background 0.2s; flex-shrink: 0;
+    }
+    .focus-pill:hover .focus-pip { background: var(--teal); }
+
+    /* =====================================================
+       METRICS
+    ===================================================== */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 28px;
+      position: relative; overflow: hidden;
+      transition: all 0.22s;
+    }
+    .metric-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--accent-color, var(--teal));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .metric-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--border-strong); }
+    .metric-card:hover::after { transform: scaleX(1); }
+
+    .metric-val {
+      font-size: clamp(30px, 3.5vw, 44px);
+      font-weight: 700; letter-spacing: -0.04em;
+      color: var(--text-primary); line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .metric-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 18px; }
+
+    .metric-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 600;
+    }
+    .mb-teal   { background: var(--teal-light);   color: var(--teal-dark); border: 1px solid var(--teal-mid); }
+    .mb-indigo { background: var(--indigo-light);  color: var(--indigo-dark); border: 1px solid var(--indigo-mid); }
+    .mb-green  { background: var(--green-light);   color: var(--green-dark); border: 1px solid var(--green-mid); }
+    .mb-amber  { background: var(--amber-light);   color: var(--amber-dark); border: 1px solid var(--amber-mid); }
+
+    /* =====================================================
+       CASE STUDIES
+    ===================================================== */
+    .case-grid {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .case-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      transition: box-shadow 0.22s, transform 0.22s, border-color 0.22s;
+      cursor: pointer;
+    }
+    .case-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--border-strong); }
+    .case-card.is-open { box-shadow: var(--shadow-md); border-color: var(--border-strong); cursor: default; transform: none; }
+
+    .case-head { padding: 28px 28px 20px; }
+
+    .case-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+
+    .case-num { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--text-tertiary); }
+
+    .case-cat {
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 100px; border: 1px solid;
+    }
+    .cc-ux         { background: var(--teal-light);   color: var(--teal-dark);   border-color: var(--teal-mid); }
+    .cc-platform   { background: var(--indigo-light);  color: var(--indigo-dark); border-color: var(--indigo-mid); }
+    .cc-compliance { background: var(--amber-light);   color: var(--amber-dark);  border-color: var(--amber-mid); }
+    .cc-payments   { background: var(--green-light);   color: var(--green-dark);  border-color: var(--green-mid); }
+
+    .case-title {
+      font-size: 19px; font-weight: 700;
+      letter-spacing: -0.02em; color: var(--text-primary);
+      margin-bottom: 10px; line-height: 1.3;
+    }
+
+    .case-summary { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+    .case-toggle-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 28px; border-top: 1px solid var(--border);
+      cursor: pointer; transition: background 0.15s;
+    }
+    .case-toggle-bar:hover { background: var(--bg); }
+
+    .case-toggle-text { font-size: 13px; font-weight: 600; color: var(--teal); }
+
+    .case-toggle-btn {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.22s; flex-shrink: 0;
+    }
+    .case-card.is-open .case-toggle-btn { background: var(--teal); border-color: var(--teal); }
+    .case-toggle-btn svg { transition: transform 0.22s; }
+    .case-card.is-open .case-toggle-btn svg { transform: rotate(45deg); }
+
+    .case-body { max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .case-card.is-open .case-body { max-height: 1200px; }
+
+    .case-body-inner { padding: 24px 28px 28px; }
+
+    .case-two-col {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-bottom: 12px;
+    }
+
+    .case-block {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md); padding: 14px;
+    }
+
+    .case-block-lbl {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 6px;
+    }
+
+    .case-block-txt { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
+
+    .case-outcome-box {
+      background: var(--teal-light);
+      border: 1px solid var(--teal-mid);
+      border-radius: var(--r-md); padding: 14px;
+      margin-bottom: 12px;
+    }
+    .case-outcome-box .case-block-lbl { color: var(--teal-dark); }
+    .case-outcome-box .case-block-txt { color: var(--teal-dark); font-weight: 500; }
+
+    .case-proof-box {
+      background: var(--text-primary);
+      border-radius: var(--r-md); padding: 14px;
+      margin-bottom: 12px;
+    }
+    .case-proof-box .case-block-lbl { color: rgba(255,255,255,0.45); }
+    .case-proof-box .case-block-txt { color: rgba(255,255,255,0.82); }
+
+    .case-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .case-tag {
+      font-size: 11px; font-weight: 600;
+      padding: 4px 10px; border-radius: 100px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================
+       TIMELINE
+    ===================================================== */
+    .timeline-wrap {
+      position: relative; padding-left: 44px; max-width: 760px;
+    }
+    .timeline-wrap::before {
+      content: '';
+      position: absolute; left: 10px; top: 10px; bottom: 10px; width: 2px;
+      background: linear-gradient(180deg, var(--teal) 0%, var(--border) 60%);
+      border-radius: 2px;
+    }
+
+    .tl-item { position: relative; margin-bottom: 40px; }
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      position: absolute; left: -39px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--surface); border: 2px solid var(--border-strong);
+      transition: all 0.2s;
+    }
+    .tl-item.tl-current .tl-dot { background: var(--teal); border-color: var(--teal); box-shadow: 0 0 0 5px rgba(13,148,136,0.14); }
+    .tl-item.tl-senior  .tl-dot { background: var(--surface); border-color: var(--teal); }
+
+    .tl-date  { font-size: 12px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.04em; margin-bottom: 3px; }
+    .tl-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 3px 9px;
+      border-radius: 100px;
+      background: var(--teal-light); color: var(--teal);
+      border: 1px solid var(--teal-mid); margin-bottom: 6px;
+    }
+    .tl-role  { font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 2px; }
+    .tl-co    { font-size: 14px; color: var(--text-secondary); font-weight: 500; margin-bottom: 8px; }
+    .tl-desc  { font-size: 14px; color: var(--text-secondary); line-height: 1.65; max-width: 560px; }
+
+    /* =====================================================
+       OPERATING STYLE
+    ===================================================== */
+    .pillars-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+    .pillar-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--r-xl); padding: 32px; transition: all 0.22s;
+    }
+    .pillar-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); background: var(--surface); }
+
+    .pillar-ico {
+      width: 44px; height: 44px; border-radius: var(--r-md);
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; transition: border-color 0.2s;
+    }
+    .pillar-card:hover .pillar-ico { border-color: var(--border-strong); }
+
+    .pillar-title { font-size: 17px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .pillar-text  { font-size: 14.5px; color: var(--text-secondary); line-height: 1.68; }
+
+    /* =====================================================
+       TOOLS & CERTS
+    ===================================================== */
+    .tools-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .tools-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-xl); padding: 28px;
+    }
+
+    .tools-panel-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-tertiary);
+      margin-bottom: 20px;
+    }
+
+    .cert-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .cert-row:first-of-type { padding-top: 0; }
+    .cert-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .cert-ico {
+      width: 36px; height: 36px; border-radius: var(--r-sm);
+      background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-name { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; line-height: 1.35; }
+    .cert-meta { font-size: 12px; color: var(--text-tertiary); }
+
+    .tools-group-lbl {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-tertiary);
+      margin-bottom: 10px; margin-top: 20px;
+    }
+    .tools-group-lbl:first-child { margin-top: 0; }
+
+    .tags-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      font-size: 13px; font-weight: 500;
+      padding: 5px 13px; border-radius: 100px;
+      background: var(--bg); border: 1px solid var(--border);
+      color: var(--text-secondary); transition: all 0.15s; cursor: default;
+    }
+    .tag:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+
+    /* =====================================================
+       CONTACT
+    ===================================================== */
+    #contact { background: var(--text-primary); padding: 96px 0; }
+    #contact .section-label { color: rgba(255,255,255,0.38); }
+    #contact .section-label::before { background: rgba(255,255,255,0.38); }
+    #contact .section-title { color: var(--text-inverse); }
+    #contact .section-desc { color: rgba(255,255,255,0.55); }
+
+    .contact-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; max-width: 640px; }
+
+    .contact-card {
+      display: block;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r-xl); padding: 24px;
+      text-decoration: none; transition: all 0.22s;
+    }
+    .contact-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+    .contact-ico {
+      width: 40px; height: 40px; border-radius: var(--r-md);
+      background: rgba(255,255,255,0.09);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .contact-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: 6px; }
+    .contact-val { font-size: 15px; font-weight: 600; color: var(--text-inverse); word-break: break-all; }
+
+    .contact-meta {
+      margin-top: 48px; padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .contact-location-icon { flex-shrink: 0; opacity: 0.4; }
+    .contact-meta-text { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+    footer { background: #090E18; padding: 28px 24px; }
+
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+
+    .footer-left { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-left strong { color: rgba(255,255,255,0.62); font-weight: 600; }
+
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+
+    /* =====================================================
+       SCROLL REVEAL
+    ===================================================== */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.52s ease, transform 0.52s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+
+    .tl-item { opacity: 0; transform: translateX(-14px); transition: opacity 0.44s ease, transform 0.44s ease; }
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+    /* =====================================================
+       PRINT
+    ===================================================== */
+    @media print {
+      nav, .mobile-nav, .hero-ctas, .case-toggle-bar { display: none !important; }
+      * { box-shadow: none !important; transform: none !important; animation: none !important; }
+      body { background: white; color: black; }
+      .section, .section-alt { padding: 32px 0; }
+      .reveal, .tl-item { opacity: 1; transform: none; }
+    }
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+    @media (max-width: 960px) {
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .case-grid { flex-direction: column; }
+      .case-two-col { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .tools-layout { grid-template-columns: 1fr; }
+      .contact-cards { max-width: 100%; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-pos-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .section, .section-alt, #contact { padding: 60px 0; }
+      #hero { padding: 100px 16px 60px; }
+      .container { padding: 0 16px; }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .hero-pos-grid { grid-template-columns: repeat(2, 1fr); max-width: 100%; }
+
+      /* Hero chip: compact left-aligned eyebrow on mobile */
+      .hero-chip {
+        display: inline-flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        max-width: fit-content;
+        padding: 7px 11px;
+        border-radius: 10px;
+        margin-bottom: 28px;
+        box-shadow: none;
+        background: rgba(255,255,255,0.72);
+        border-color: var(--border);
+      }
+      .hero-chip-dot  { margin-top: 3px; }
+      .hero-chip-text { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .hero-chip-sep  { display: none; }
+      .hero-chip-role { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-primary); }
+      .hero-chip-focus{ font-size: 11px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.06em; }
+
+      /* Hero CTAs: full-width column stack with outline ghost buttons */
+      .hero-ctas { flex-direction: column; margin-bottom: 32px; }
+      .hero-ctas .btn { width: 100%; justify-content: center; }
+      .hero-ctas .btn-ghost {
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-xs);
+      }
+      .hero-ctas .btn-ghost:hover {
+        background: var(--bg-alt);
+        border-color: var(--text-primary);
+        transform: none;
+      }
+
+      .contact-cards { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-monogram">LM</div>
+        Lawrence McGuire
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#focus">Focus Areas</a></li>
+        <li><a href="#casestudies">Case Studies</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#operating">How I Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+    <a href="#focus">Focus Areas</a>
+    <a href="#casestudies">Case Studies</a>
+    <a href="#experience">Experience</a>
+    <a href="#operating">How I Work</a>
+    <a href="#tools">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+
+    <!-- ====================================================
+         HERO
+    ==================================================== -->
+    <section id="hero">
+      <div class="hero-dot-grid" aria-hidden="true"></div>
+      <div class="hero-gradient-fade" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-chip">
+          <span class="hero-chip-dot" aria-hidden="true"></span>
+          <span class="hero-chip-text">
+            <span class="hero-chip-role">Senior Product Manager</span>
+            <span class="hero-chip-sep" aria-hidden="true">&nbsp;&middot;&nbsp;</span>
+            <span class="hero-chip-focus">Ecommerce &middot; Checkout &middot; Platform</span>
+          </span>
+        </div>
+
+        <h1 class="hero-h1">
+          I shape high-scale<br>
+          <span class="hl">ecommerce, checkout and platform</span><br>
+          experiences.
+        </h1>
+
+        <p class="hero-sub">
+          Currently focused on attractions, leisure and cultural commerce — where guest journeys, legacy systems and commercial constraints collide. I turn messy product problems into clearer, more scalable experiences backed by evidence, not opinion.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#casestudies" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            View case studies
+          </a>
+          <a href="mailto:loz.mcguire@gmail.com" class="btn btn-ghost">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+            Email me
+          </a>
+          <a href="https://www.linkedin.com/in/lawrencemcguire/" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+
+        <!-- Positioning cards: what I do, not raw metrics -->
+        <div class="hero-pos-grid" aria-label="Product focus areas">
+          <div class="hero-pos-card">
+            <div class="hero-pos-icon hpi-indigo">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+            </div>
+            <div class="hero-pos-title">Platform modernisation</div>
+            <div class="hero-pos-desc">Migrating complex legacy ecommerce at scale</div>
+          </div>
+          <div class="hero-pos-card">
+            <div class="hero-pos-icon hpi-teal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <div class="hero-pos-title">Checkout optimisation</div>
+            <div class="hero-pos-desc">Evidence-led UX across guest purchase journeys</div>
+          </div>
+          <div class="hero-pos-card">
+            <div class="hero-pos-icon hpi-teal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="hero-pos-title">Evidence-led product</div>
+            <div class="hero-pos-desc">A/B testing and behavioural data at the core</div>
+          </div>
+          <div class="hero-pos-card">
+            <div class="hero-pos-icon hpi-green">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <div class="hero-pos-title">B2B2C complexity</div>
+            <div class="hero-pos-desc">Balancing client, guest and commercial constraints</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         FOCUS AREAS
+    ==================================================== -->
+    <section id="focus" class="section-alt">
+      <div class="container">
+        <div class="section-label">Product Domain</div>
+        <h2 class="section-title reveal">Where I focus</h2>
+        <p class="section-desc reveal reveal-d1">
+          My product work sits at the intersection of guest experience, commercial pressure and platform complexity — in one of the more demanding niches in B2B2C ecommerce.
+        </p>
+
+        <div class="focus-grid reveal reveal-d2" role="list" aria-label="Product focus areas">
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>B2B2C eCommerce</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>Checkout Optimisation</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>Payments Experience</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>Platform Modernisation</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>Legacy Migration</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>A/B Testing &amp; Experimentation</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>Compliance-Aware Product</div>
+          <div class="focus-pill" role="listitem"><span class="focus-pip" aria-hidden="true"></span>API &amp; Service-Led Product</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         IMPACT METRICS
+    ==================================================== -->
+    <section id="metrics" class="section">
+      <div class="container">
+        <div class="section-label">Evidence</div>
+        <h2 class="section-title reveal">Selected impact metrics</h2>
+        <p class="section-desc reveal reveal-d1">
+          A sample of directional outcomes from work across ecommerce, platform modernisation and payments. Attribution is reflected accurately throughout.
+        </p>
+
+        <div class="metrics-grid">
+
+          <!-- Teal: UX / experimentation -->
+          <div class="metric-card reveal" style="--accent-color: var(--teal)">
+            <div class="metric-val" style="color: var(--teal)">22–58%</div>
+            <p class="metric-desc">Add to Cart uplift from a calendar-based ticket purchase journey optimisation, reaching &gt;99% statistical significance across multi-variant A/B tests. Rolled out across all client storefronts.</p>
+            <span class="metric-badge mb-teal">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              Owned &middot; A/B Testing
+            </span>
+          </div>
+
+          <!-- Indigo: platform / migration -->
+          <div class="metric-card reveal reveal-d1" style="--accent-color: var(--indigo)">
+            <div class="metric-val" style="color: var(--indigo)">194</div>
+            <p class="metric-desc">Merchant storefronts live on the redesigned ecommerce platform by May 2025 — 89% of the estate — following a mandatory migration from the legacy experience. Full cutover completed June 2025.</p>
+            <span class="metric-badge mb-indigo">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+              Contributed to &middot; Platform Migration
+            </span>
+          </div>
+
+          <!-- Green: commercial / revenue -->
+          <div class="metric-card reveal reveal-d2" style="--accent-color: var(--green)">
+            <div class="metric-val" style="font-size: clamp(26px,3vw,38px); color: var(--green)">£1M+</div>
+            <p class="metric-desc">Additional client revenue year on year, contributed to through ecommerce conversion and UX optimisation — including a 12% average order value increase and 4% conversion rate uplift.</p>
+            <span class="metric-badge mb-green">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              Contributed to &middot; Revenue
+            </span>
+          </div>
+
+          <!-- Indigo: platform / migration -->
+          <div class="metric-card reveal" style="--accent-color: var(--indigo)">
+            <div class="metric-val" style="color: var(--indigo-dark)">280+</div>
+            <p class="metric-desc">Merchant accounts in scope for a payments platform migration — sequencing rollout readiness, client needs and payment journey continuity across a global attractions ecommerce estate.</p>
+            <span class="metric-badge mb-indigo">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              Led &middot; Merchant Migration
+            </span>
+          </div>
+
+          <!-- Green: commercial / client value -->
+          <div class="metric-card reveal reveal-d1" style="--accent-color: var(--green)">
+            <div class="metric-val" style="font-size: clamp(24px,2.8vw,36px); color: var(--green)">£84k+</div>
+            <p class="metric-desc">Client-funded loyalty payment SOW scoped and owned, delivering a Nectar 360 integration for a major operator. Part of a broader £150k+ costed scope across BNPL, express checkout and loyalty payment capabilities.</p>
+            <span class="metric-badge mb-green">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Owned &middot; Client-Funded Delivery
+            </span>
+          </div>
+
+          <!-- Teal: UX / experimentation -->
+          <div class="metric-card reveal reveal-d2" style="--accent-color: var(--teal)">
+            <div class="metric-val" style="color: var(--teal)">1M+</div>
+            <p class="metric-desc">Guest sessions included in A/B testing of a redesigned ecommerce experience across 24 live storefronts, validating improvements to conversion, revenue and Add to Cart behaviour before full rollout.</p>
+            <span class="metric-badge mb-teal">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Contributed to &middot; Experimentation
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         CASE STUDIES
+    ==================================================== -->
+    <section id="casestudies" class="section-alt">
+      <div class="container">
+        <div class="section-label">Case Studies</div>
+        <h2 class="section-title reveal">Product evidence</h2>
+        <p class="section-desc reveal reveal-d1">
+          Four examples showing how I approach discovery, decision-making and delivery. One card open at a time — click to expand.
+        </p>
+
+        <div class="case-grid">
+
+          <div class="case-col">
+
+          <!-- CS1: Simplified Calendar -->
+          <article class="case-card reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Optimising Calendar-Based Ticket Purchase Journeys">
+            <div class="case-head">
+              <div class="case-meta">
+                <span class="case-num">01 &mdash; CASE STUDY</span>
+                <span class="case-cat cc-ux">UX Optimisation</span>
+              </div>
+              <h3 class="case-title">Optimising Calendar-Based Ticket Purchase Journeys</h3>
+              <p class="case-summary">A data-driven optimisation of a calendar-led purchase journey for attractions and leisure operators — using behavioural analysis and multi-variant A/B testing to reduce decision friction and increase cart engagement.</p>
+            </div>
+            <div class="case-toggle-bar">
+              <span class="case-toggle-text">View product thinking</span>
+              <div class="case-toggle-btn" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-body-inner">
+                <div class="case-two-col">
+                  <div class="case-block">
+                    <div class="case-block-lbl">Problem</div>
+                    <div class="case-block-txt">On one high-volume venue, over 50% of users reaching a product page returned to the calendar — a signal of comparison friction rather than purchase intent. The split-tab structure between product browsing and date selection didn't serve guests who needed to compare dates, times and prices together.</div>
+                  </div>
+                  <div class="case-block">
+                    <div class="case-block-lbl">My Role</div>
+                    <div class="case-block-txt">Owned product strategy and testing approach. Authored the testing plan, defined Purchase Rate as primary metric and Revenue as secondary, designed a three-variant A/B test, and led requirements for 15+ UX improvements across mobile modals, timeslot selection and consolidated product/date browsing.</div>
+                  </div>
+                </div>
+                <div class="case-outcome-box">
+                  <div class="case-block-lbl">Outcome</div>
+                  <div class="case-block-txt">Routing guests directly to the streamlined product detail page increased Add to Cart activity by 22&ndash;58% at &gt;99% statistical significance. Rolled out across client storefronts and positioned as a flagship purchase journey for commercial enablement.</div>
+                </div>
+                <div class="case-proof-box">
+                  <div class="case-block-lbl">What it proves</div>
+                  <div class="case-block-txt">I can own end-to-end product discovery, test design and rollout for evidence-led UX optimisation in complex ticketing ecommerce — moving from behavioural insight to measurable commercial outcome.</div>
+                </div>
+                <div class="case-tags">
+                  <span class="case-tag">A/B Testing</span>
+                  <span class="case-tag">Funnel Analysis</span>
+                  <span class="case-tag">Guest Journey</span>
+                  <span class="case-tag">Mobile UX</span>
+                  <span class="case-tag">Optimizely</span>
+                  <span class="case-tag">Dated/Timed Products</span>
+                  <span class="case-tag">Conversion Optimisation</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CS2: Unified Design / V6 -->
+          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Modernising a Legacy Ecommerce Platform at Scale">
+            <div class="case-head">
+              <div class="case-meta">
+                <span class="case-num">02 &mdash; CASE STUDY</span>
+                <span class="case-cat cc-platform">Platform Migration</span>
+              </div>
+              <h3 class="case-title">Modernising a Legacy Ecommerce Platform at Scale</h3>
+              <p class="case-summary">A platform-wide redesign and migration of accesso's guest-facing ticketing ecommerce experience, replacing a legacy storefront across hundreds of global merchant stores — requiring rollout governance, A/B validation and multi-stakeholder coordination.</p>
+            </div>
+            <div class="case-toggle-bar">
+              <span class="case-toggle-text">View product thinking</span>
+              <div class="case-toggle-btn" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-body-inner">
+                <div class="case-two-col">
+                  <div class="case-block">
+                    <div class="case-block-lbl">Problem</div>
+                    <div class="case-block-txt">The legacy ecommerce experience had inconsistent UI patterns, poor mobile optimisation and heavy reliance on per-client customisation. Modernising without disrupting client configurability, integrations or trading continuity across theme parks, attractions and leisure operators required careful planning and phased execution.</div>
+                  </div>
+                  <div class="case-block">
+                    <div class="case-block-lbl">My Role</div>
+                    <div class="case-block-txt">Contributed to the redesign and migration initiative, with a focus on Gift Aid checkout, ecommerce overlay and UX journey improvements. Named as subject matter expert for Gift Aid and Overlay in client-facing product materials. Contributed across calendar, cart and checkout journey areas within the broader programme.</div>
+                  </div>
+                </div>
+                <div class="case-outcome-box">
+                  <div class="case-block-lbl">Outcome</div>
+                  <div class="case-block-txt">194 merchant storefronts live on the redesigned platform by May 2025 (89% complete). Full cutover completed June 2025; the legacy experience deprecated. A/B-tested across 1M+ guest sessions and 24 live storefronts, with improvements to revenue, conversion and Add to Cart behaviour.</div>
+                </div>
+                <div class="case-proof-box">
+                  <div class="case-block-lbl">What it proves</div>
+                  <div class="case-block-txt">Platform modernisation at scale requires rollout governance, client readiness, accessibility compliance and commercial validation — not just redesign. I understand how to contribute meaningfully across complex, multi-stakeholder migration programmes.</div>
+                </div>
+                <div class="case-tags">
+                  <span class="case-tag">Platform Modernisation</span>
+                  <span class="case-tag">Legacy Migration</span>
+                  <span class="case-tag">Rollout Governance</span>
+                  <span class="case-tag">Accessibility/WCAG</span>
+                  <span class="case-tag">Mobile-First</span>
+                  <span class="case-tag">Multi-Stakeholder</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          </div><!-- /case-col left -->
+
+          <div class="case-col">
+
+          <!-- CS3: Gift Aid -->
+          <article class="case-card reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Designing a Compliant Gift Aid Checkout Journey">
+            <div class="case-head">
+              <div class="case-meta">
+                <span class="case-num">03 &mdash; CASE STUDY</span>
+                <span class="case-cat cc-compliance">Compliance &amp; Commerce</span>
+              </div>
+              <h3 class="case-title">Designing a Compliant Gift Aid Checkout Journey</h3>
+              <p class="case-summary">A UK-specific checkout donation and tax-relief journey for cultural and charitable attractions — combining regulatory requirements, guest trust and live A/B testing to improve opt-in conversion and remove a key commercial blocker.</p>
+            </div>
+            <div class="case-toggle-bar">
+              <span class="case-toggle-text">View product thinking</span>
+              <div class="case-toggle-btn" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-body-inner">
+                <div class="case-two-col">
+                  <div class="case-block">
+                    <div class="case-block-lbl">Problem</div>
+                    <div class="case-block-txt">Gift Aid is a meaningful revenue source for UK charitable attractions. Clients reported declining donation opt-in rates after launch, and weak capability was blocking new business in the cultural and non-profit sector — where a credible Gift Aid journey is a purchasing requirement.</div>
+                  </div>
+                  <div class="case-block">
+                    <div class="case-block-lbl">My Role</div>
+                    <div class="case-block-txt">Led product definition from discovery through to delivery. Conducted sector research, guest insight gathering and partner feedback. Shaped prototyping, user testing and A/B testing approach. Defined HMRC submission workflow requirements and admin reconciliation tooling alongside UX and engineering teams.</div>
+                  </div>
+                </div>
+                <div class="case-outcome-box">
+                  <div class="case-block-lbl">Outcome</div>
+                  <div class="case-block-txt">Removed a key sales blocker for UK cultural attractions. Improved guest trust and donation clarity in the checkout flow. HMRC submission workflows and admin reconciliation enabled. Live with cultural operators from mid-2025, supporting sector market penetration.</div>
+                </div>
+                <div class="case-proof-box">
+                  <div class="case-block-lbl">What it proves</div>
+                  <div class="case-block-txt">I can balance UK regulatory complexity, guest UX and commercial enablement simultaneously — treating compliance as product quality, not a constraint to route around.</div>
+                </div>
+                <div class="case-tags">
+                  <span class="case-tag">Compliance-Aware Product</span>
+                  <span class="case-tag">UK Regulatory Context</span>
+                  <span class="case-tag">Checkout Conversion</span>
+                  <span class="case-tag">UX Research</span>
+                  <span class="case-tag">Cultural Sector</span>
+                  <span class="case-tag">Sales Enablement</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CS4: accessoPay / Payments -->
+          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Evolving Checkout and Payments Experience at Scale">
+            <div class="case-head">
+              <div class="case-meta">
+                <span class="case-num">04 &mdash; CASE STUDY</span>
+                <span class="case-cat cc-payments">Payments Experience</span>
+              </div>
+              <h3 class="case-title">Evolving Checkout and Payments Experience at Scale</h3>
+              <p class="case-summary">Current product ownership of the guest-facing checkout and payment experience for accessoPay, accesso's checkout and payments capability — spanning checkout layout optimisation, express payment adoption, merchant migration and client-funded capability delivery.</p>
+            </div>
+            <div class="case-toggle-bar">
+              <span class="case-toggle-text">View product thinking</span>
+              <div class="case-toggle-btn" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-body-inner">
+                <div class="case-two-col">
+                  <div class="case-block">
+                    <div class="case-block-lbl">Problem</div>
+                    <div class="case-block-txt">Behavioural data and A/B signals revealed mobile friction suppressing express payment adoption across 10+ venues. Simultaneously, 280+ merchant accounts required a sequenced migration between payment platform versions, and clients were requesting funded additions including loyalty, BNPL and express checkout integrations.</div>
+                  </div>
+                  <div class="case-block">
+                    <div class="case-block-lbl">My Role</div>
+                    <div class="case-block-txt">Own the guest-facing checkout and payment experience — covering payment method presentation, checkout flow behaviour, express payment adoption and error handling. Lead migration planning for 280+ merchants. Own client-funded delivery including a £84k+ loyalty payment integration SOW and scoping for BNPL and express checkout additions.</div>
+                  </div>
+                </div>
+                <div class="case-outcome-box">
+                  <div class="case-block-lbl">Outcome</div>
+                  <div class="case-block-txt">Migration sequencing defined for 280+ merchants, balancing rollout readiness and payment continuity. £84k+ loyalty SOW scoped and owned. £150k+ in costed capability scope across BNPL, express checkout and loyalty payment additions. Checkout optimisation prioritised from A/B signal analysis across 10+ venues.</div>
+                </div>
+                <div class="case-proof-box">
+                  <div class="case-block-lbl">What it proves</div>
+                  <div class="case-block-txt">I hold commercial, operational and UX complexity in a payments context while being clear about what I own (guest-facing checkout experience) versus what sits in payment infrastructure.</div>
+                </div>
+                <div class="case-tags">
+                  <span class="case-tag">Payments Experience</span>
+                  <span class="case-tag">Checkout Optimisation</span>
+                  <span class="case-tag">Express Payments</span>
+                  <span class="case-tag">Merchant Migration</span>
+                  <span class="case-tag">Client-Funded Delivery</span>
+                  <span class="case-tag">Adyen</span>
+                  <span class="case-tag">BNPL</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          </div><!-- /case-col right -->
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         EXPERIENCE TIMELINE
+    ==================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-label">Career</div>
+        <h2 class="section-title reveal">Experience timeline</h2>
+        <p class="section-desc reveal reveal-d1">
+          A decade-plus at accesso, progressing from client services through operations into product ownership and senior product management. A career built by staying close to the product and the client.
+        </p>
+
+        <div class="timeline-wrap">
+
+          <div class="tl-item tl-current">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Feb 2026 – Present</div>
+            <div class="tl-badge">Current Role</div>
+            <div class="tl-role">Senior Product Manager — Global Payments</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Own the guest-facing checkout and payments experience for accessoPay — focusing on payment method presentation, checkout flow behaviour, express payment adoption, merchant migration planning (280+ merchants) and client-funded payment capability delivery including loyalty, BNPL and express checkout integrations.</p>
+          </div>
+
+          <div class="tl-item tl-senior">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Jul 2025 – Feb 2026</div>
+            <div class="tl-role">Senior Product Manager — eCommerce, API &amp; Insights</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Led product work across accesso's guest-facing ticketing ecommerce platform and adjacent service capabilities, spanning account and profile services, guest identity and cross-channel integration for attractions and leisure operators.</p>
+          </div>
+
+          <div class="tl-item tl-senior">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Jul 2023 – Jul 2025</div>
+            <div class="tl-role">Product Manager — eCommerce</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Led product across a B2B2C ticketing ecommerce platform, shaping guest-facing purchase journeys for global attractions and leisure operators. Owned a calendar purchase journey optimisation (22&ndash;58% Add to Cart uplift), contributed to a platform-wide ecommerce modernisation (194 merchants migrated), and led Gift Aid product definition from discovery through live testing.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Mar 2022 – Jul 2023</div>
+            <div class="tl-role">Product Owner — eCommerce</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Owned ecommerce backlog and delivery support — building structured user story, acceptance criteria and backlog governance foundations for guest-facing ecommerce delivery alongside engineering, UX and QA.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Mar 2020 – Mar 2022</div>
+            <div class="tl-role">Operations Manager, EMEA</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Led regional operational transformation, release governance and P1 incident coordination across ecommerce, kiosk, POS and access control products. Owned EMEA sign-off for post-sprint production deployment testing.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Nov 2017 – Mar 2020</div>
+            <div class="tl-role">Client Solutions Manager</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Led EMEA service operations, platform deployments and Client Solutions team management across a complex enterprise client base. Reported to the Managing Director of Europe on operational process improvement and regional service performance.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Oct 2016 – Nov 2017</div>
+            <div class="tl-role">Senior Client Services Specialist</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Managed complex client accounts across ecommerce, kiosk and access control products, acting as an escalation point for technical and operational issues across the EMEA client base.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">Jan 2015 – Oct 2016</div>
+            <div class="tl-role">Client Services Specialist</div>
+            <div class="tl-co">accesso Technology Group</div>
+            <p class="tl-desc">Provided technical and operational support for attractions and leisure clients across ecommerce and ticketing products, building deep product knowledge across the guest purchase journey.</p>
+          </div>
+
+          <div class="tl-item">
+            <div class="tl-dot" aria-hidden="true"></div>
+            <div class="tl-date">2012 – 2014</div>
+            <div class="tl-role">Earlier Roles</div>
+            <div class="tl-co">Inside Marketing &middot; Yell</div>
+            <p class="tl-desc">Business Development Executive, Inside Marketing (Mar&ndash;Nov 2014) &middot; New Media Technical Specialist, Yell (Nov 2012&ndash;Mar 2014).</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         OPERATING STYLE
+    ==================================================== -->
+    <section id="operating" class="section-alt">
+      <div class="container">
+        <div class="section-label">How I Work</div>
+        <h2 class="section-title reveal">Product operating style</h2>
+        <p class="section-desc reveal reveal-d1">
+          I'm strongest where product sits between messy systems, commercial pressure and user friction. I like evidence-led discovery, crisp decision-making and documentation that helps engineering, UX, operations and commercial teams move together.
+        </p>
+
+        <div class="pillars-grid">
+
+          <div class="pillar-card reveal">
+            <div class="pillar-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            </div>
+            <h3 class="pillar-title">Commercially grounded</h3>
+            <p class="pillar-text">I connect roadmap decisions to client value, revenue, adoption and operational scalability. Product is a commercial function — I hold that responsibility while keeping guest experience and engineering reality in sight simultaneously.</p>
+          </div>
+
+          <div class="pillar-card reveal reveal-d1">
+            <div class="pillar-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+            </div>
+            <h3 class="pillar-title">UX-led but pragmatic</h3>
+            <p class="pillar-text">I care deeply about guest and user journeys, but balance UX quality with implementation reality, client configurability and delivery constraints. Good product instinct includes knowing when "perfect" is the enemy of shipped.</p>
+          </div>
+
+          <div class="pillar-card reveal">
+            <div class="pillar-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="pillar-title">Comfortable with technical complexity</h3>
+            <p class="pillar-text">I work well across APIs, service layers, payments, migrations and cross-system dependencies without needing to be the engineer. I ask the right technical questions, understand trade-offs, and write requirements that engineering teams can act on.</p>
+          </div>
+
+          <div class="pillar-card reveal reveal-d1">
+            <div class="pillar-ico">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <h3 class="pillar-title">Strong in B2B2C stakeholder environments</h3>
+            <p class="pillar-text">I'm experienced balancing client needs, end-user experience, commercial pressure and operational constraints simultaneously — and making product decisions when those don't all point in the same direction.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         TOOLS & CERTIFICATIONS
+    ==================================================== -->
+    <section id="tools" class="section">
+      <div class="container">
+        <div class="section-label">Toolkit</div>
+        <h2 class="section-title reveal">Tools, methods &amp; certifications</h2>
+        <p class="section-desc reveal reveal-d1">
+          A practical PM toolkit built across B2B2C ecommerce, checkout, payments and platform product work.
+        </p>
+
+        <div class="tools-layout">
+
+          <!-- Certifications -->
+          <div class="tools-panel reveal">
+            <div class="tools-panel-title">Certifications</div>
+
+            <div class="cert-row">
+              <div class="cert-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div>
+                <div class="cert-name">Google UX Design Specialization</div>
+                <div class="cert-meta">Google / Coursera &middot; Issued Feb 2025</div>
+              </div>
+            </div>
+
+            <div class="cert-row">
+              <div class="cert-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--indigo)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div>
+                <div class="cert-name">Google AI Essentials</div>
+                <div class="cert-meta">Google / Coursera &middot; Issued Mar 2025</div>
+              </div>
+            </div>
+
+            <div class="cert-row">
+              <div class="cert-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div>
+                <div class="cert-name">Certified Scrum Product Owner (CSPO)</div>
+                <div class="cert-meta">Scrum Alliance</div>
+              </div>
+            </div>
+
+            <div class="cert-row">
+              <div class="cert-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div>
+                <div class="cert-name">PRINCE2 Practitioner</div>
+                <div class="cert-meta">Project Management</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="tools-panel reveal reveal-d1">
+            <div class="tools-panel-title">Tools &amp; Methods</div>
+
+            <div class="tools-group-lbl" style="margin-top:0">Product &amp; Delivery</div>
+            <div class="tags-row">
+              <span class="tag">Jira</span>
+              <span class="tag">Confluence</span>
+              <span class="tag">Roadmapping</span>
+              <span class="tag">Backlog management</span>
+              <span class="tag">User stories</span>
+              <span class="tag">Acceptance criteria</span>
+              <span class="tag">Agile / Scrum</span>
+            </div>
+
+            <div class="tools-group-lbl">Analytics &amp; Experimentation</div>
+            <div class="tags-row">
+              <span class="tag">Optimizely</span>
+              <span class="tag">GA4</span>
+              <span class="tag">Hotjar</span>
+              <span class="tag">A/B testing</span>
+              <span class="tag">Funnel analysis</span>
+              <span class="tag">SQL</span>
+            </div>
+
+            <div class="tools-group-lbl">Design &amp; Discovery</div>
+            <div class="tags-row">
+              <span class="tag">Figma</span>
+              <span class="tag">Maze</span>
+              <span class="tag">Journey mapping</span>
+              <span class="tag">Usability testing</span>
+              <span class="tag">Prototyping</span>
+              <span class="tag">AI-assisted research</span>
+            </div>
+
+            <div class="tools-group-lbl">Payments &amp; Platform</div>
+            <div class="tags-row">
+              <span class="tag">Adyen</span>
+              <span class="tag">Cybersource</span>
+              <span class="tag">Digital wallets</span>
+              <span class="tag">BNPL</span>
+              <span class="tag">3DS / SCA</span>
+              <span class="tag">AWS</span>
+              <span class="tag">APIs</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         CONTACT
+    ==================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title reveal">Let's talk product.</h2>
+        <p class="section-desc reveal reveal-d1">
+          Senior Product Manager in ecommerce, checkout, payments and platform product — working across B2B2C, SaaS and marketplace environments.
+        </p>
+
+        <div class="contact-cards">
+
+          <a href="mailto:loz.mcguire@gmail.com" class="contact-card reveal">
+            <div class="contact-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+            </div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val">loz.mcguire@gmail.com</div>
+          </a>
+
+          <a href="https://www.linkedin.com/in/lawrencemcguire/" class="contact-card reveal reveal-d1" target="_blank" rel="noopener noreferrer">
+            <div class="contact-ico">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="rgba(255,255,255,0.65)" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+            </div>
+            <div class="contact-lbl">LinkedIn</div>
+            <div class="contact-val">View profile &rarr;</div>
+          </a>
+
+
+        </div>
+
+        <div class="contact-meta">
+          <svg class="contact-location-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="contact-meta-text">Reading, UK &nbsp;&middot;&nbsp; Senior Product Manager &nbsp;&middot;&nbsp; Ecommerce, checkout, payments and platform product &nbsp;&middot;&nbsp; 07934 591812</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>Lawrence McGuire</strong> &nbsp;&middot;&nbsp; Senior Product Manager &nbsp;&middot;&nbsp; Reading, UK
+      </div>
+      <div class="footer-links">
+        <a href="mailto:loz.mcguire@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/lawrencemcguire/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#hero">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --- Nav scroll state --- */
+      var navbar = document.getElementById('navbar');
+      function updateNav() { navbar.classList.toggle('scrolled', window.scrollY > 24); }
+      window.addEventListener('scroll', updateNav, { passive: true });
+      updateNav();
+
+      /* --- Mobile nav --- */
+      var hamburger = document.getElementById('navHamburger');
+      var mobileNav = document.getElementById('mobileNav');
+
+      function closeMobile() {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+
+      hamburger.addEventListener('click', function () {
+        var isOpen = mobileNav.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileNav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMobile); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMobile(); });
+
+      /* --- Scroll reveal --- */
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+        document.querySelectorAll('.reveal, .tl-item').forEach(function (el) { obs.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal, .tl-item').forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      /* --- Case study accordion: one open at a time --- */
+      var allCards = Array.prototype.slice.call(document.querySelectorAll('.case-card'));
+
+      function closeCard(card) {
+        card.classList.remove('is-open');
+        card.setAttribute('aria-expanded', 'false');
+        card.querySelector('.case-toggle-text').textContent = 'View product thinking';
+      }
+
+      function openCard(card) {
+        /* Close all others first */
+        allCards.forEach(function (other) { if (other !== card) closeCard(other); });
+
+        card.classList.add('is-open');
+        card.setAttribute('aria-expanded', 'true');
+        card.querySelector('.case-toggle-text').textContent = 'Collapse';
+
+        /* Scroll the opened card into comfortable view */
+        setTimeout(function () {
+          var rect = card.getBoundingClientRect();
+          if (rect.top < 80) {
+            window.scrollBy({ top: rect.top - 80, behavior: 'smooth' });
+          }
+        }, 50);
+      }
+
+      allCards.forEach(function (card) {
+        var toggleBar = card.querySelector('.case-toggle-bar');
+
+        function toggle() {
+          if (card.classList.contains('is-open')) { closeCard(card); } else { openCard(card); }
+        }
+
+        /* Toggle bar always fires */
+        toggleBar.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
+
+        /* Clicking the card header when closed also opens */
+        card.querySelector('.case-head').addEventListener('click', function () {
+          if (!card.classList.contains('is-open')) openCard(card);
+        });
+
+        /* Keyboard: Enter or Space */
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
