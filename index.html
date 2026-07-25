@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Lawrence McGuire — Senior Product Manager specialising in B2B2C ecommerce, checkout and payments for attractions, leisure and cultural operators.">
-  <title>Lawrence McGuire — Senior Product Manager</title>
+  <meta name="description" content="Lawrence McGuire – Senior Product Manager specialising in B2B2C ecommerce, checkout and payments for attractions, leisure and cultural operators.">
+  <title>Lawrence McGuire – Senior Product Manager</title>
   <link rel="canonical" href="https://renzo-mcg.github.io/Professional-Portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lawrence McGuire – Senior Product Manager">
+  <meta property="og:description" content="Product leadership across B2B2C ecommerce, checkout, payments and platform modernisation – backed by measurable evidence.">
+  <meta property="og:url" content="https://renzo-mcg.github.io/Professional-Portfolio/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Lawrence McGuire – Senior Product Manager">
+  <meta name="twitter:description" content="Product leadership across ecommerce, checkout, payments and platform modernisation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
   <style>
     /* =====================================================
        RESET & BASE
@@ -187,7 +195,7 @@
       font-size: 13px; font-weight: 700; flex-shrink: 0;
     }
 
-    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links { display: flex; align-items: center; flex-wrap: nowrap; gap: 2px; list-style: none; }
     .nav-links a {
       color: var(--text-secondary);
       font-size: 14px; font-weight: 500;
@@ -195,6 +203,7 @@
       border-radius: var(--r-sm);
       transition: all 0.15s;
       text-decoration: none;
+      white-space: nowrap;
     }
     .nav-links a:hover { color: var(--text-primary); background: var(--bg-alt); }
 
@@ -472,10 +481,9 @@
       border-radius: var(--r-xl);
       overflow: hidden;
       transition: box-shadow 0.22s, transform 0.22s, border-color 0.22s;
-      cursor: pointer;
     }
     .case-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); border-color: var(--border-strong); }
-    .case-card.is-open { box-shadow: var(--shadow-md); border-color: var(--border-strong); cursor: default; transform: none; }
+    .case-card.is-open { box-shadow: var(--shadow-md); border-color: var(--border-strong); transform: none; }
 
     .case-head { padding: 28px 28px 20px; }
 
@@ -502,9 +510,12 @@
     .case-summary { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
 
     .case-toggle-bar {
+      width: 100%;
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 28px; border-top: 1px solid var(--border);
       cursor: pointer; transition: background 0.15s;
+      border-right: 0; border-bottom: 0; border-left: 0;
+      background: transparent; font: inherit; text-align: left;
     }
     .case-toggle-bar:hover { background: var(--bg); }
 
@@ -573,13 +584,35 @@
        TIMELINE
     ===================================================== */
     .timeline-wrap {
+      --timeline-progress: 0;
       position: relative; padding-left: 44px; max-width: 760px;
     }
     .timeline-wrap::before {
       content: '';
       position: absolute; left: 10px; top: 10px; bottom: 10px; width: 2px;
-      background: linear-gradient(180deg, var(--teal) 0%, var(--border) 60%);
+      background: var(--border);
       border-radius: 2px;
+    }
+    .timeline-progress {
+      position: absolute; left: 10px; top: 10px;
+      width: 2px;
+      height: calc((100% - 20px) * var(--timeline-progress));
+      background: linear-gradient(180deg, var(--teal), var(--green));
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .timeline-scroll-marker {
+      position: absolute;
+      left: 4px;
+      top: calc(10px + (100% - 20px) * var(--timeline-progress));
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 4px rgba(16,185,129,0.16);
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 2;
     }
 
     .tl-item { position: relative; margin-bottom: 40px; }
@@ -738,14 +771,63 @@
     /* =====================================================
        SCROLL REVEAL
     ===================================================== */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.52s ease, transform 0.52s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.3s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
     .reveal-d1 { transition-delay: 0.08s; }
     .reveal-d2 { transition-delay: 0.16s; }
     .reveal-d3 { transition-delay: 0.24s; }
 
-    .tl-item { opacity: 0; transform: translateX(-14px); transition: opacity 0.44s ease, transform 0.44s ease; }
-    .tl-item.visible { opacity: 1; transform: translateX(0); }
+    .tl-item { opacity: 1; transform: none; }
+    .js .tl-item { opacity: 1; transform: none; transition: opacity 0.3s ease; }
+    .js .tl-item.visible { opacity: 1; transform: none; }
+
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 3px solid var(--indigo);
+      outline-offset: 3px;
+    }
+
+    .proof-journey {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin: 28px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: var(--border);
+    }
+    .proof-step { padding: 22px; background: var(--surface); }
+    .proof-step-num { display: block; color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: .12em; margin-bottom: 10px; }
+    .proof-step strong { display: block; font-size: 15px; margin-bottom: 6px; }
+    .proof-step p { color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
+
+    .case-visual {
+      margin: 0 28px 22px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      background: linear-gradient(135deg, var(--surface-subtle), var(--indigo-light));
+    }
+    .case-visual-flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: center; }
+    .case-visual-node {
+      min-height: 62px; padding: 10px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--r-md); background: var(--surface);
+      border: 1px solid var(--border); text-align: center;
+      font-size: 12px; font-weight: 650; line-height: 1.35;
+    }
+    .case-visual-caption { margin-top: 10px; font-size: 11px; color: var(--text-secondary); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js .reveal, .js .tl-item { opacity: 1; transform: none; }
+    }
 
     /* =====================================================
        PRINT
@@ -761,7 +843,7 @@
     /* =====================================================
        RESPONSIVE
     ===================================================== */
-    @media (max-width: 960px) {
+    @media (max-width: 1099px) {
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
       .case-grid { flex-direction: column; }
       .case-two-col { grid-template-columns: 1fr; }
@@ -779,6 +861,7 @@
       .container { padding: 0 16px; }
       .metrics-grid { grid-template-columns: 1fr; }
       .hero-pos-grid { grid-template-columns: repeat(2, 1fr); max-width: 100%; }
+      .proof-journey, .case-visual-flow { grid-template-columns: 1fr; }
 
       /* Hero chip: compact left-aligned eyebrow on mobile */
       .hero-chip {
@@ -834,7 +917,7 @@
         <li><a href="#casestudies">Case Studies</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#operating">How I Work</a></li>
-        <li><a href="#delivery">Delivery &amp; Governance</a></li>
+        <li><a href="#delivery">Execution at Scale</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <button class="nav-hamburger" id="navHamburger" aria-label="Toggle navigation" aria-expanded="false">
@@ -849,7 +932,7 @@
     <a href="#experience">Experience</a>
     <a href="#operating">How I Work</a>
     <a href="#tools">Toolkit</a>
-    <a href="#delivery">Delivery &amp; Governance</a>
+    <a href="#delivery">Execution at Scale</a>
     <a href="#contact">Contact</a>
   </div>
 
@@ -879,7 +962,7 @@
         </h1>
 
         <p class="hero-sub">
-          Currently focused on attractions, leisure and cultural commerce — where guest journeys, legacy systems and commercial constraints collide. I turn messy product problems into clearer, more scalable experiences backed by evidence, not opinion.
+          Currently focused on attractions, leisure and cultural commerce – where guest journeys, legacy systems and commercial constraints collide. I turn messy product problems into clearer, more scalable experiences backed by evidence, not opinion.
         </p>
 
         <div class="hero-ctas">
@@ -939,7 +1022,7 @@
         <div class="section-label">Product Domain</div>
         <h2 class="section-title reveal">Where I focus</h2>
         <p class="section-desc reveal reveal-d1">
-          My product work sits at the intersection of guest experience, commercial pressure and platform complexity — in one of the more demanding niches in B2B2C ecommerce.
+          My product work sits at the intersection of guest experience, commercial pressure and platform complexity – in one of the more demanding niches in B2B2C ecommerce.
         </p>
 
         <div class="focus-grid reveal reveal-d2" role="list" aria-label="Product focus areas">
@@ -981,7 +1064,7 @@
           <!-- Indigo: platform / migration -->
           <div class="metric-card reveal reveal-d1" style="--accent-color: var(--indigo)">
             <div class="metric-val" style="color: var(--indigo)">194</div>
-            <p class="metric-desc">Merchant storefronts live on the redesigned ecommerce platform by May 2025 — 89% of the estate — following a mandatory migration from the legacy experience. Full cutover completed June 2025.</p>
+            <p class="metric-desc">Merchant storefronts live on the redesigned ecommerce platform by May 2025 – 89% of the estate – following a mandatory migration from the legacy experience. Full cutover completed June 2025.</p>
             <span class="metric-badge mb-indigo">
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
               Contributed to &middot; Platform Migration
@@ -991,7 +1074,7 @@
           <!-- Green: commercial / revenue -->
           <div class="metric-card reveal reveal-d2" style="--accent-color: var(--green)">
             <div class="metric-val" style="font-size: clamp(26px,3vw,38px); color: var(--green)">£1M+</div>
-            <p class="metric-desc">Additional client revenue year on year, contributed to through ecommerce conversion and UX optimisation — including a 12% average order value increase and 4% conversion rate uplift.</p>
+            <p class="metric-desc">Additional client revenue year on year, contributed to through ecommerce conversion and UX optimisation – including a 12% average order value increase and 4% conversion rate uplift.</p>
             <span class="metric-badge mb-green">
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
               Contributed to &middot; Revenue
@@ -1001,7 +1084,7 @@
           <!-- Indigo: platform / migration -->
           <div class="metric-card reveal" style="--accent-color: var(--indigo)">
             <div class="metric-val" style="color: var(--indigo-dark)">280+</div>
-            <p class="metric-desc">Merchant accounts in scope for a payments platform migration — sequencing rollout readiness, client needs and payment journey continuity across a global attractions ecommerce estate.</p>
+            <p class="metric-desc">Merchant accounts in scope for a payments platform migration – sequencing rollout readiness, client needs and payment journey continuity across a global attractions ecommerce estate.</p>
             <span class="metric-badge mb-indigo">
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
               Led &middot; Merchant Migration
@@ -1038,37 +1121,63 @@
     <section id="casestudies" class="section-alt">
       <div class="container">
         <div class="section-label">Case Studies</div>
-        <h2 class="section-title reveal">Product evidence</h2>
+        <h2 class="section-title reveal">Selected product work</h2>
         <p class="section-desc reveal reveal-d1">
-          Four examples showing how I approach discovery, decision-making and delivery. One card open at a time — click to expand.
+          Product problems made tangible: the customer signal, the decision taken and the evidence used to validate the outcome.
         </p>
+
+        <div class="proof-journey reveal reveal-d2" aria-label="Product decision journey">
+          <div class="proof-step">
+            <span class="proof-step-num">01 · OBSERVE</span>
+            <strong>Find the real friction</strong>
+            <p>Combine behavioural data, research and client context to distinguish symptoms from the product problem.</p>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-num">02 · DECIDE</span>
+            <strong>Make the trade-off explicit</strong>
+            <p>Set the outcome, constraints and testable decision before scope hardens into delivery.</p>
+          </div>
+          <div class="proof-step">
+            <span class="proof-step-num">03 · VALIDATE</span>
+            <strong>Scale what the evidence supports</strong>
+            <p>Use experiments, rollout criteria and live performance to decide what earns platform-wide adoption.</p>
+          </div>
+        </div>
 
         <div class="case-grid">
 
           <div class="case-col">
 
           <!-- CS1: Simplified Calendar -->
-          <article class="case-card reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Optimising Calendar-Based Ticket Purchase Journeys">
+          <article class="case-card reveal" aria-labelledby="case-title-calendar">
             <div class="case-head">
               <div class="case-meta">
-                <span class="case-num">01 &mdash; CASE STUDY</span>
+                <span class="case-num">01 &middot; CASE STUDY</span>
                 <span class="case-cat cc-ux">UX Optimisation</span>
               </div>
-              <h3 class="case-title">Optimising Calendar-Based Ticket Purchase Journeys</h3>
-              <p class="case-summary">A data-driven optimisation of a calendar-led purchase journey for attractions and leisure operators — using behavioural analysis and multi-variant A/B testing to reduce decision friction and increase cart engagement.</p>
+              <h3 class="case-title" id="case-title-calendar">Optimising Calendar-Based Ticket Purchase Journeys</h3>
+              <p class="case-summary">A data-driven optimisation of a calendar-led purchase journey for attractions and leisure operators – using behavioural analysis and multi-variant A/B testing to reduce decision friction and increase cart engagement.</p>
             </div>
-            <div class="case-toggle-bar">
+            <div class="case-visual" aria-label="Simplified product decision flow">
+              <div class="case-visual-flow">
+                <div class="case-visual-node">50%+ returned to the calendar</div>
+                <div class="case-visual-node">Three journey variants tested</div>
+                <div class="case-visual-node">22–58% Add to Cart uplift</div>
+              </div>
+              <p class="case-visual-caption">Sanitised decision view: behavioural signal → controlled experiment → rollout evidence.</p>
+            </div>
+            <button class="case-toggle-bar" type="button" aria-expanded="false" aria-controls="case-body-calendar">
               <span class="case-toggle-text">View product thinking</span>
               <div class="case-toggle-btn" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </div>
-            </div>
-            <div class="case-body">
+            </button>
+            <div class="case-body" id="case-body-calendar" role="region" aria-labelledby="case-title-calendar">
               <div class="case-body-inner">
                 <div class="case-two-col">
                   <div class="case-block">
                     <div class="case-block-lbl">Problem</div>
-                    <div class="case-block-txt">On one high-volume venue, over 50% of users reaching a product page returned to the calendar — a signal of comparison friction rather than purchase intent. The split-tab structure between product browsing and date selection didn't serve guests who needed to compare dates, times and prices together.</div>
+                    <div class="case-block-txt">On one high-volume venue, over 50% of users reaching a product page returned to the calendar – a signal of comparison friction rather than purchase intent. The split-tab structure between product browsing and date selection didn't serve guests who needed to compare dates, times and prices together.</div>
                   </div>
                   <div class="case-block">
                     <div class="case-block-lbl">My Role</div>
@@ -1081,7 +1190,7 @@
                 </div>
                 <div class="case-proof-box">
                   <div class="case-block-lbl">What it proves</div>
-                  <div class="case-block-txt">I can own end-to-end product discovery, test design and rollout for evidence-led UX optimisation in complex ticketing ecommerce — moving from behavioural insight to measurable commercial outcome.</div>
+                  <div class="case-block-txt">I can own end-to-end product discovery, test design and rollout for evidence-led UX optimisation in complex ticketing ecommerce – moving from behavioural insight to measurable commercial outcome.</div>
                 </div>
                 <div class="case-tags">
                   <span class="case-tag">A/B Testing</span>
@@ -1097,22 +1206,30 @@
           </article>
 
           <!-- CS2: Unified Design / V6 -->
-          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Modernising a Legacy Ecommerce Platform at Scale">
+          <article class="case-card reveal reveal-d1" aria-labelledby="case-title-platform">
             <div class="case-head">
               <div class="case-meta">
-                <span class="case-num">02 &mdash; CASE STUDY</span>
+                <span class="case-num">02 &middot; CASE STUDY</span>
                 <span class="case-cat cc-platform">Platform Migration</span>
               </div>
-              <h3 class="case-title">Modernising a Legacy Ecommerce Platform at Scale</h3>
-              <p class="case-summary">A platform-wide redesign and migration of accesso's guest-facing ticketing ecommerce experience, replacing a legacy storefront across hundreds of global merchant stores — requiring rollout governance, A/B validation and multi-stakeholder coordination.</p>
+              <h3 class="case-title" id="case-title-platform">Modernising a Legacy Ecommerce Platform at Scale</h3>
+              <p class="case-summary">A platform-wide redesign and migration of accesso's guest-facing ticketing ecommerce experience, replacing a legacy storefront across hundreds of global merchant stores – requiring rollout governance, A/B validation and multi-stakeholder coordination.</p>
             </div>
-            <div class="case-toggle-bar">
+            <div class="case-visual" aria-label="Platform modernisation progression">
+              <div class="case-visual-flow">
+                <div class="case-visual-node">Legacy V5 estate</div>
+                <div class="case-visual-node">24-store, 1M+ session validation</div>
+                <div class="case-visual-node">194 stores, full cutover</div>
+              </div>
+              <p class="case-visual-caption">Sanitised rollout view: legacy constraint → measured validation → completed platform migration.</p>
+            </div>
+            <button class="case-toggle-bar" type="button" aria-expanded="false" aria-controls="case-body-platform">
               <span class="case-toggle-text">View product thinking</span>
               <div class="case-toggle-btn" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </div>
-            </div>
-            <div class="case-body">
+            </button>
+            <div class="case-body" id="case-body-platform" role="region" aria-labelledby="case-title-platform">
               <div class="case-body-inner">
                 <div class="case-two-col">
                   <div class="case-block">
@@ -1130,7 +1247,7 @@
                 </div>
                 <div class="case-proof-box">
                   <div class="case-block-lbl">What it proves</div>
-                  <div class="case-block-txt">Platform modernisation at scale requires rollout governance, client readiness, accessibility compliance and commercial validation — not just redesign. I understand how to contribute meaningfully across complex, multi-stakeholder migration programmes.</div>
+                  <div class="case-block-txt">Platform modernisation at scale requires rollout governance, client readiness, accessibility compliance and commercial validation – not just redesign. I understand how to contribute meaningfully across complex, multi-stakeholder migration programmes.</div>
                 </div>
                 <div class="case-tags">
                   <span class="case-tag">Platform Modernisation</span>
@@ -1149,27 +1266,27 @@
           <div class="case-col">
 
           <!-- CS3: Gift Aid -->
-          <article class="case-card reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Designing a Compliant Gift Aid Checkout Journey">
+          <article class="case-card reveal" aria-labelledby="case-title-giftaid">
             <div class="case-head">
               <div class="case-meta">
-                <span class="case-num">03 &mdash; CASE STUDY</span>
+                <span class="case-num">03 &middot; CASE STUDY</span>
                 <span class="case-cat cc-compliance">Compliance &amp; Commerce</span>
               </div>
-              <h3 class="case-title">Designing a Compliant Gift Aid Checkout Journey</h3>
-              <p class="case-summary">A UK-specific checkout donation and tax-relief journey for cultural and charitable attractions — combining regulatory requirements, guest trust and live A/B testing to improve opt-in conversion and remove a key commercial blocker.</p>
+              <h3 class="case-title" id="case-title-giftaid">Designing a Compliant Gift Aid Checkout Journey</h3>
+              <p class="case-summary">A UK-specific checkout donation and tax-relief journey for cultural and charitable attractions – combining regulatory requirements, guest trust and live A/B testing to improve opt-in conversion and remove a key commercial blocker.</p>
             </div>
-            <div class="case-toggle-bar">
+            <button class="case-toggle-bar" type="button" aria-expanded="false" aria-controls="case-body-giftaid">
               <span class="case-toggle-text">View product thinking</span>
               <div class="case-toggle-btn" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </div>
-            </div>
-            <div class="case-body">
+            </button>
+            <div class="case-body" id="case-body-giftaid" role="region" aria-labelledby="case-title-giftaid">
               <div class="case-body-inner">
                 <div class="case-two-col">
                   <div class="case-block">
                     <div class="case-block-lbl">Problem</div>
-                    <div class="case-block-txt">Gift Aid is a meaningful revenue source for UK charitable attractions. Clients reported declining donation opt-in rates after launch, and weak capability was blocking new business in the cultural and non-profit sector — where a credible Gift Aid journey is a purchasing requirement.</div>
+                    <div class="case-block-txt">Gift Aid is a meaningful revenue source for UK charitable attractions. Clients reported declining donation opt-in rates after launch, and weak capability was blocking new business in the cultural and non-profit sector – where a credible Gift Aid journey is a purchasing requirement.</div>
                   </div>
                   <div class="case-block">
                     <div class="case-block-lbl">My Role</div>
@@ -1182,7 +1299,7 @@
                 </div>
                 <div class="case-proof-box">
                   <div class="case-block-lbl">What it proves</div>
-                  <div class="case-block-txt">I can balance UK regulatory complexity, guest UX and commercial enablement simultaneously — treating compliance as product quality, not a constraint to route around.</div>
+                  <div class="case-block-txt">I can balance UK regulatory complexity, guest UX and commercial enablement simultaneously – treating compliance as product quality, not a constraint to route around.</div>
                 </div>
                 <div class="case-tags">
                   <span class="case-tag">Compliance-Aware Product</span>
@@ -1197,22 +1314,22 @@
           </article>
 
           <!-- CS4: accessoPay / Payments -->
-          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Evolving Checkout and Payments Experience at Scale">
+          <article class="case-card reveal reveal-d1" aria-labelledby="case-title-payments">
             <div class="case-head">
               <div class="case-meta">
-                <span class="case-num">04 &mdash; CASE STUDY</span>
+                <span class="case-num">04 &middot; CASE STUDY</span>
                 <span class="case-cat cc-payments">Payments Experience</span>
               </div>
-              <h3 class="case-title">Evolving Checkout and Payments Experience at Scale</h3>
-              <p class="case-summary">Current product ownership of the guest-facing checkout and payment experience for accessoPay, accesso's checkout and payments capability — spanning checkout layout optimisation, express payment adoption, merchant migration and client-funded capability delivery.</p>
+              <h3 class="case-title" id="case-title-payments">Evolving Checkout and Payments Experience at Scale</h3>
+              <p class="case-summary">Current product ownership of the guest-facing checkout and payment experience for accessoPay, accesso's checkout and payments capability – spanning checkout layout optimisation, express payment adoption, merchant migration and client-funded capability delivery.</p>
             </div>
-            <div class="case-toggle-bar">
+            <button class="case-toggle-bar" type="button" aria-expanded="false" aria-controls="case-body-payments">
               <span class="case-toggle-text">View product thinking</span>
               <div class="case-toggle-btn" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </div>
-            </div>
-            <div class="case-body">
+            </button>
+            <div class="case-body" id="case-body-payments" role="region" aria-labelledby="case-title-payments">
               <div class="case-body-inner">
                 <div class="case-two-col">
                   <div class="case-block">
@@ -1221,7 +1338,7 @@
                   </div>
                   <div class="case-block">
                     <div class="case-block-lbl">My Role</div>
-                    <div class="case-block-txt">Own the guest-facing checkout and payment experience — covering payment method presentation, checkout flow behaviour, express payment adoption and error handling. Lead migration planning for 280+ merchants. Own client-funded delivery including a £84k+ loyalty payment integration SOW and scoping for BNPL and express checkout additions.</div>
+                    <div class="case-block-txt">Own the guest-facing checkout and payment experience – covering payment method presentation, checkout flow behaviour, express payment adoption and error handling. Lead migration planning for 280+ merchants. Own client-funded delivery including a £84k+ loyalty payment integration SOW and scoping for BNPL and express checkout additions.</div>
                   </div>
                 </div>
                 <div class="case-outcome-box">
@@ -1263,20 +1380,22 @@
         </p>
 
         <div class="timeline-wrap">
+          <div class="timeline-progress" aria-hidden="true"></div>
+          <div class="timeline-scroll-marker" aria-hidden="true"></div>
 
           <div class="tl-item tl-current">
             <div class="tl-dot" aria-hidden="true"></div>
             <div class="tl-date">Feb 2026 – Present</div>
             <div class="tl-badge">Current Role</div>
-            <div class="tl-role">Senior Product Manager — Global Payments</div>
+            <div class="tl-role">Senior Product Manager – Global Payments</div>
             <div class="tl-co">accesso Technology Group</div>
-            <p class="tl-desc">Own the guest-facing checkout and payments experience for accessoPay — focusing on payment method presentation, checkout flow behaviour, express payment adoption, merchant migration planning (280+ merchants) and client-funded payment capability delivery including loyalty, BNPL and express checkout integrations.</p>
+            <p class="tl-desc">Own the guest-facing checkout and payments experience for accessoPay – focusing on payment method presentation, checkout flow behaviour, express payment adoption, merchant migration planning (280+ merchants) and client-funded payment capability delivery including loyalty, BNPL and express checkout integrations.</p>
           </div>
 
           <div class="tl-item tl-senior">
             <div class="tl-dot" aria-hidden="true"></div>
             <div class="tl-date">Jul 2025 – Feb 2026</div>
-            <div class="tl-role">Senior Product Manager — eCommerce, API &amp; Insights</div>
+            <div class="tl-role">Senior Product Manager – eCommerce, API &amp; Insights</div>
             <div class="tl-co">accesso Technology Group</div>
             <p class="tl-desc">Led product work across accesso's guest-facing ticketing ecommerce platform and adjacent service capabilities, spanning account and profile services, guest identity and cross-channel integration for attractions and leisure operators.</p>
           </div>
@@ -1284,7 +1403,7 @@
           <div class="tl-item tl-senior">
             <div class="tl-dot" aria-hidden="true"></div>
             <div class="tl-date">Jul 2023 – Jul 2025</div>
-            <div class="tl-role">Product Manager — eCommerce</div>
+            <div class="tl-role">Product Manager – eCommerce</div>
             <div class="tl-co">accesso Technology Group</div>
             <p class="tl-desc">Led product across a B2B2C ticketing ecommerce platform, shaping guest-facing purchase journeys for global attractions and leisure operators. Owned a calendar purchase journey optimisation (22&ndash;58% Add to Cart uplift), contributed to a platform-wide ecommerce modernisation (194 merchants migrated), and led Gift Aid product definition from discovery through live testing.</p>
           </div>
@@ -1292,9 +1411,9 @@
           <div class="tl-item">
             <div class="tl-dot" aria-hidden="true"></div>
             <div class="tl-date">Mar 2022 – Jul 2023</div>
-            <div class="tl-role">Product Owner — eCommerce</div>
+            <div class="tl-role">Product Owner – eCommerce</div>
             <div class="tl-co">accesso Technology Group</div>
-            <p class="tl-desc">Owned ecommerce backlog and delivery support — building structured user story, acceptance criteria and backlog governance foundations for guest-facing ecommerce delivery alongside engineering, UX and QA.</p>
+            <p class="tl-desc">Owned ecommerce backlog and delivery support – building structured user story, acceptance criteria and backlog governance foundations for guest-facing ecommerce delivery alongside engineering, UX and QA.</p>
           </div>
 
           <div class="tl-item">
@@ -1359,7 +1478,7 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
             </div>
             <h3 class="pillar-title">Commercially grounded</h3>
-            <p class="pillar-text">I connect roadmap decisions to client value, revenue, adoption and operational scalability. Product is a commercial function — I hold that responsibility while keeping guest experience and engineering reality in sight simultaneously.</p>
+            <p class="pillar-text">I connect roadmap decisions to client value, revenue, adoption and operational scalability. Product is a commercial function – I hold that responsibility while keeping guest experience and engineering reality in sight simultaneously.</p>
           </div>
 
           <div class="pillar-card reveal reveal-d1">
@@ -1383,8 +1502,130 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </div>
             <h3 class="pillar-title">Strong in B2B2C stakeholder environments</h3>
-            <p class="pillar-text">I'm experienced balancing client needs, end-user experience, commercial pressure and operational constraints simultaneously — and making product decisions when those don't all point in the same direction.</p>
+            <p class="pillar-text">I'm experienced balancing client needs, end-user experience, commercial pressure and operational constraints simultaneously – and making product decisions when those don't all point in the same direction.</p>
           </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Product execution evidence: intentionally subordinate to the product case studies -->
+    <section id="delivery" class="section-alt">
+      <div class="container">
+        <div class="section-label">Execution at Scale</div>
+        <h2 class="section-title reveal">How product strategy reaches the market</h2>
+        <p class="section-desc reveal reveal-d1">
+          Product leadership does not stop at the roadmap. I create the alignment, rollout logic and operating clarity needed to move complex product decisions through engineering and into live customer environments.
+        </p>
+
+        <div class="case-grid">
+
+          <div class="case-col">
+
+          <article class="case-card reveal" aria-labelledby="case-title-execution">
+            <div class="case-head">
+              <div class="case-meta">
+                <span class="case-num">PRODUCT EXECUTION</span>
+                <span class="case-cat cc-delivery">Platform Rollout</span>
+              </div>
+              <h3 class="case-title" id="case-title-execution">Turning a payments strategy into a live 280+ merchant migration</h3>
+              <p class="case-summary">The product challenge was larger than building a new payments experience. Each merchant had different configuration, operational readiness and continuity risk, so the migration needed to behave as a product rollout rather than a single technical cutover.</p>
+            </div>
+            <div class="case-visual" aria-label="Merchant migration product rollout">
+              <div class="case-visual-flow">
+                <div class="case-visual-node">Product and client readiness</div>
+                <div class="case-visual-node">Phased regional migration</div>
+                <div class="case-visual-node">280+ merchant estate</div>
+              </div>
+              <p class="case-visual-caption">The supporting delivery model protects the product outcome: payment continuity, platform consistency and controlled adoption.</p>
+            </div>
+            <button class="case-toggle-bar" type="button" aria-expanded="false" aria-controls="case-body-execution">
+              <span class="case-toggle-text">View execution thinking</span>
+              <div class="case-toggle-btn" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </button>
+            <div class="case-body" id="case-body-execution" role="region" aria-labelledby="case-title-execution">
+              <div class="case-body-inner">
+                <div class="case-two-col">
+                  <div class="case-block">
+                    <div class="case-block-lbl">Product problem</div>
+                    <div class="case-block-txt">A better payment architecture only creates value when merchants can adopt it without disrupting live guest journeys. Rollout decisions therefore had to balance client readiness, payment-method variation, platform consistency and operational capacity.</div>
+                  </div>
+                  <div class="case-block">
+                    <div class="case-block-lbl">My Role</div>
+                    <div class="case-block-txt">Own the guest-facing product and migration strategy, aligning front-end and service-layer engineering, QA, UX, Operations and PSP partners around phased adoption, decision rights and explicit readiness criteria.</div>
+                  </div>
+                </div>
+                <div class="case-outcome-box">
+                  <div class="case-block-lbl">Outcome</div>
+                  <div class="case-block-txt">A phased migration plan spanning 280+ merchants, with product, technical and operational risk managed through the same decision rhythm. Release, risk and escalation controls exist to protect adoption and payment continuity, not as process for its own sake.</div>
+                </div>
+                <div class="case-proof-box">
+                  <div class="case-block-lbl">What it proves</div>
+                  <div class="case-block-txt">I connect product strategy to the practical conditions required for adoption at scale. Governance is supporting infrastructure for the customer and commercial outcome, never the headline.</div>
+                </div>
+                <div class="case-tags">
+                  <span class="case-tag">Product Rollout</span>
+                  <span class="case-tag">Merchant Adoption</span>
+                  <span class="case-tag">Payment Continuity</span>
+                  <span class="case-tag">Matrix Leadership</span>
+                  <span class="case-tag">Risk &amp; Readiness</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          </div><!-- /case-col left -->
+
+          <div class="case-col">
+
+          <article class="case-card reveal reveal-d1" aria-labelledby="case-title-leadership">
+            <div class="case-head">
+              <div class="case-meta">
+                <span class="case-num">LEADERSHIP RANGE</span>
+                <span class="case-cat cc-delivery">People &amp; Operations</span>
+              </div>
+              <h3 class="case-title" id="case-title-leadership">Product judgement grounded in live operations and people leadership</h3>
+              <p class="case-summary">Before moving into product, I led regional client-solutions and operations teams. That experience shapes how I design products for real implementation, support and incident conditions, not just the ideal journey.</p>
+            </div>
+            <button class="case-toggle-bar" type="button" aria-expanded="false" aria-controls="case-body-leadership">
+              <span class="case-toggle-text">View leadership context</span>
+              <div class="case-toggle-btn" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+            </button>
+            <div class="case-body" id="case-body-leadership" role="region" aria-labelledby="case-title-leadership">
+              <div class="case-body-inner">
+                <div class="case-two-col">
+                  <div class="case-block">
+                    <div class="case-block-lbl">Experience</div>
+                    <div class="case-block-txt">Line-managed EMEA Operations and Client Solutions teams across ecommerce, kiosk, POS and access-control products, including recruitment, development, regional deployments and P1 incident response.</div>
+                  </div>
+                  <div class="case-block">
+                    <div class="case-block-lbl">Product value</div>
+                    <div class="case-block-txt">Bring operational reality into discovery and prioritisation: rollout effort, supportability, client communication, failure recovery and team capacity become product inputs rather than late delivery surprises.</div>
+                  </div>
+                </div>
+                <div class="case-outcome-box">
+                  <div class="case-block-lbl">How it shows up now</div>
+                  <div class="case-block-txt">Current product decisions connect guest experience and commercial value to the teams that deploy, support and operate the capability after launch.</div>
+                </div>
+                <div class="case-proof-box">
+                  <div class="case-block-lbl">What it proves</div>
+                  <div class="case-block-txt">My delivery depth complements product leadership. It helps me shape products that can survive contact with live customers, clients, teams and operational constraints.</div>
+                </div>
+                <div class="case-tags">
+                  <span class="case-tag">People Leadership</span>
+                  <span class="case-tag">Operational Empathy</span>
+                  <span class="case-tag">Incident Leadership</span>
+                  <span class="case-tag">Client Delivery</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          </div><!-- /case-col right -->
 
         </div>
       </div>
@@ -1492,136 +1733,14 @@
     </section>
 
     <!-- ====================================================
-         DELIVERY & GOVERNANCE (additional evidence, alongside
-         the product case studies above — not a replacement)
-    ==================================================== -->
-    <section id="delivery" class="section-alt">
-      <div class="container">
-        <div class="section-label">Beyond Product</div>
-        <h2 class="section-title reveal">Delivery &amp; programme evidence</h2>
-        <p class="section-desc reveal reveal-d1">
-          The same platform work above, seen through a delivery lens — plus how I run programme governance day to day. PRINCE2-trained; two examples of leading technology programmes, risk and matrix teams at scale.
-        </p>
-
-        <div class="case-grid">
-
-          <div class="case-col">
-
-          <!-- CS5: Delivery Governance Frameworks -->
-          <article class="case-card reveal" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Leading Delivery Governance at Platform Scale">
-            <div class="case-head">
-              <div class="case-meta">
-                <span class="case-num">05 &mdash; CASE STUDY</span>
-                <span class="case-cat cc-delivery">Programme Delivery</span>
-              </div>
-              <h3 class="case-title">Leading Delivery Governance at Platform Scale</h3>
-              <p class="case-summary">Migrating 280+ merchants onto a new payment architecture and 194+ merchants onto a redesigned platform, concurrently, required governance that didn't exist yet — so I built it: release, risk and estimation frameworks, then ran both migrations through them.</p>
-            </div>
-            <div class="case-toggle-bar">
-              <span class="case-toggle-text">View delivery thinking</span>
-              <div class="case-toggle-btn" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              </div>
-            </div>
-            <div class="case-body">
-              <div class="case-body-inner">
-                <div class="case-two-col">
-                  <div class="case-block">
-                    <div class="case-block-lbl">Problem</div>
-                    <div class="case-block-txt">No governance model existed for change at this scale: release cadence, defect risk and status reporting were informal and sprint-conflated, which had previously produced unpredictable delivery dates and eroded stakeholder confidence.</div>
-                  </div>
-                  <div class="case-block">
-                    <div class="case-block-lbl">My Role</div>
-                    <div class="case-block-txt">Acted as de facto delivery lead for both migrations: owned milestone sequencing, risk governance and matrix-team coordination across front-end/back-end engineering, UX, operations and PSP partners &mdash; and designed the governance frameworks the delivery relied on, rather than inheriting them.</div>
-                  </div>
-                </div>
-                <div class="case-outcome-box">
-                  <div class="case-block-lbl">Outcome</div>
-                  <div class="case-block-txt">194 merchants live by May 2025, full cutover June 2025, legacy platform deprecated on schedule; 280+ merchants sequenced through the payment-architecture migration. A self-designed defect-triage framework corrected 16 backlog priority misalignments in one calibration pass and later escalated a security finding to top priority via its hard-override rule before client impact.</div>
-                </div>
-                <div class="case-proof-box">
-                  <div class="case-block-lbl">What it proves</div>
-                  <div class="case-block-txt">Platform-scale delivery is a governance problem before it's a project-plan problem. I build the frameworks &mdash; release, risk, estimation &mdash; that make a programme resilient at scale, designed so someone other than me can run them.</div>
-                </div>
-                <div class="case-tags">
-                  <span class="case-tag">Programme Governance</span>
-                  <span class="case-tag">Risk Management</span>
-                  <span class="case-tag">Milestone Planning</span>
-                  <span class="case-tag">Matrix Leadership</span>
-                  <span class="case-tag">Release Governance</span>
-                  <span class="case-tag">PRINCE2</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          </div><!-- /case-col left -->
-
-          <div class="case-col">
-
-          <!-- CS6: Live Global Rollout Operations -->
-          <article class="case-card reveal reveal-d1" tabindex="0" role="button" aria-expanded="false" aria-label="Case study: Running a Live Global Technology Rollout">
-            <div class="case-head">
-              <div class="case-meta">
-                <span class="case-num">06 &mdash; CASE STUDY</span>
-                <span class="case-cat cc-delivery">Rollout Operations</span>
-              </div>
-              <h3 class="case-title">Running a Live Global Technology Rollout</h3>
-              <p class="case-summary">Rolling a new payment architecture out across 280+ live merchants spanning multiple regions isn't a single cutover &mdash; it's a continuous stream of client-specific readiness questions, live incidents and fragmented status that has to be run as one coherent operation.</p>
-            </div>
-            <div class="case-toggle-bar">
-              <span class="case-toggle-text">View delivery thinking</span>
-              <div class="case-toggle-btn" aria-hidden="true">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              </div>
-            </div>
-            <div class="case-body">
-              <div class="case-body-inner">
-                <div class="case-two-col">
-                  <div class="case-block">
-                    <div class="case-block-lbl">Problem</div>
-                    <div class="case-block-txt">Rollout spanned Merlin's European estate and Cedar Fair/Six Flags' US estate concurrently, each with different payment method mixes, PSP relationships and configuration &mdash; with status fragmented across standups, client calls and vendor syncs rather than living in one place.</div>
-                  </div>
-                  <div class="case-block">
-                    <div class="case-block-lbl">My Role</div>
-                    <div class="case-block-txt">Drove day-to-day rollout operations: monitored cross-region performance data, triaged production risk as it surfaced using the same governance framework as planned work, synthesised fragmented status into one coherent view, and coordinated directly with the PSP partner and regional operations teams.</div>
-                  </div>
-                </div>
-                <div class="case-outcome-box">
-                  <div class="case-block-lbl">Outcome</div>
-                  <div class="case-block-txt">Sustained a live rollout across 280+ merchants and two major regional client bases concurrently without status falling out of sync with reality. Production issues surfacing mid-rollout were triaged and actioned within the same operating rhythm as planned work &mdash; no separate firefighting process needed.</div>
-                </div>
-                <div class="case-proof-box">
-                  <div class="case-block-lbl">What it proves</div>
-                  <div class="case-block-txt">A rollout plan is only as good as its ability to absorb what wasn't in the plan. I build the rhythm that folds fragmented, real-time information into the same governance the planned work runs through.</div>
-                </div>
-                <div class="case-tags">
-                  <span class="case-tag">Global Rollout</span>
-                  <span class="case-tag">Vendor Coordination</span>
-                  <span class="case-tag">Multi-Region Delivery</span>
-                  <span class="case-tag">Risk Triage</span>
-                  <span class="case-tag">Stakeholder Reporting</span>
-                  <span class="case-tag">Adyen</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          </div><!-- /case-col right -->
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================
          CONTACT
     ==================================================== -->
     <section id="contact">
       <div class="container">
         <div class="section-label">Get in Touch</div>
-        <h2 class="section-title reveal">Let's talk product.</h2>
+        <h2 class="section-title reveal">Let’s talk product.</h2>
         <p class="section-desc reveal reveal-d1">
-          Senior Product Manager in ecommerce, checkout, payments and platform product — working across B2B2C, SaaS and marketplace environments.
+          I’m open to senior product leadership conversations where customer experience, commercial outcomes and complex platform change meet. Email me directly or connect on LinkedIn.
         </p>
 
         <div class="contact-cards">
@@ -1687,12 +1806,15 @@
         hamburger.classList.remove('open');
         mobileNav.classList.remove('open');
         hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
       }
 
       hamburger.addEventListener('click', function () {
         var isOpen = mobileNav.classList.toggle('open');
         hamburger.classList.toggle('open', isOpen);
         hamburger.setAttribute('aria-expanded', String(isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (isOpen) mobileNav.querySelector('a').focus();
       });
 
       mobileNav.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMobile); });
@@ -1711,6 +1833,29 @@
         document.querySelectorAll('.reveal, .tl-item').forEach(function (el) { el.classList.add('visible'); });
       }
 
+      /* --- Career timeline progress --- */
+      var timeline = document.querySelector('.timeline-wrap');
+      var timelineFrame = null;
+
+      function updateTimelineProgress() {
+        timelineFrame = null;
+        if (!timeline) return;
+        var rect = timeline.getBoundingClientRect();
+        var viewportAnchor = window.innerHeight * 0.48;
+        var progress = (viewportAnchor - rect.top) / Math.max(rect.height, 1);
+        progress = Math.max(0, Math.min(1, progress));
+        timeline.style.setProperty('--timeline-progress', progress.toFixed(4));
+      }
+
+      function requestTimelineProgress() {
+        if (timelineFrame !== null) return;
+        timelineFrame = window.requestAnimationFrame(updateTimelineProgress);
+      }
+
+      window.addEventListener('scroll', requestTimelineProgress, { passive: true });
+      window.addEventListener('resize', requestTimelineProgress);
+      updateTimelineProgress();
+
       /* --- Case study accordion: one open at a time --- */
       var allCards = Array.prototype.slice.call(document.querySelectorAll('.case-card'));
 
@@ -1722,7 +1867,7 @@
 
       function closeCard(card) {
         card.classList.remove('is-open');
-        card.setAttribute('aria-expanded', 'false');
+        card.querySelector('.case-toggle-bar').setAttribute('aria-expanded', 'false');
         var textEl = card.querySelector('.case-toggle-text');
         textEl.textContent = textEl.getAttribute('data-default-text') || 'View product thinking';
       }
@@ -1732,14 +1877,15 @@
         allCards.forEach(function (other) { if (other !== card) closeCard(other); });
 
         card.classList.add('is-open');
-        card.setAttribute('aria-expanded', 'true');
+        card.querySelector('.case-toggle-bar').setAttribute('aria-expanded', 'true');
         card.querySelector('.case-toggle-text').textContent = 'Collapse';
 
         /* Scroll the opened card into comfortable view */
         setTimeout(function () {
           var rect = card.getBoundingClientRect();
           if (rect.top < 80) {
-            window.scrollBy({ top: rect.top - 80, behavior: 'smooth' });
+            var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            window.scrollBy({ top: rect.top - 80, behavior: reduceMotion ? 'auto' : 'smooth' });
           }
         }, 50);
       }
@@ -1751,18 +1897,7 @@
           if (card.classList.contains('is-open')) { closeCard(card); } else { openCard(card); }
         }
 
-        /* Toggle bar always fires */
-        toggleBar.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
-
-        /* Clicking the card header when closed also opens */
-        card.querySelector('.case-head').addEventListener('click', function () {
-          if (!card.classList.contains('is-open')) openCard(card);
-        });
-
-        /* Keyboard: Enter or Space */
-        card.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
-        });
+        toggleBar.addEventListener('click', toggle);
       });
 
     })();
