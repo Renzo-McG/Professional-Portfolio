@@ -1,4 +1,4 @@
-﻿# Agent instructions
+# Agent instructions
 
 Static single-page site: `index.html` is the whole site and the local preview entry point. `main` deploys to GitHub Pages, so never push to `main` directly; use a branch and PR, and do not merge without the owner's approval.
 
